@@ -10,9 +10,9 @@ Fallback path: Streamlit Community Cloud only runs one process per app, so
 there's no way to also run Project 2's FastAPI service alongside this one when
 hosted. Rather than ship a hosted demo where every HR/IT question silently
 fails, this falls back to importing Project 2's RAG pipeline directly in the
-same process when the HTTP service isn't reachable — both projects live in the
-same repo, so Project 2's code and policy documents are physically present
-right alongside this one wherever this repo is cloned. This is a deliberate,
+same process when the HTTP service isn't reachable. Project 2 is its own repo,
+cloned beside this one (or pointed to with GENAI_AGENT_DIR), so its code and
+policy documents are present on disk. This is a deliberate,
 documented adaptation to a single-process hosting constraint, not a reversal
 of the HTTP-reuse design: local multi-service development still prefers HTTP.
 
