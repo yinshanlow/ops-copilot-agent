@@ -41,7 +41,12 @@ def policy_service_healthy() -> bool:
 def _get_embedded_pipeline():
     global _embedded_pipeline
     if _embedded_pipeline is None:
-        genai_agent_dir = Path(__file__).resolve().parent.parent.parent / "genai-power-platform-agent"
+        # genai-power-platform-agent is its own repo, cloned beside this one by
+        # default. Set GENAI_AGENT_DIR to point somewhere else.
+        genai_agent_dir = Path(
+            os.environ.get("GENAI_AGENT_DIR")
+            or Path(__file__).resolve().parent.parent.parent / "genai-power-platform-agent"
+        )
         if not genai_agent_dir.exists():
             raise FileNotFoundError(
                 f"genai-power-platform-agent not found at {genai_agent_dir} — can't fall back to "

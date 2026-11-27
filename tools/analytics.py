@@ -12,11 +12,17 @@ python ml/train_churn_model.py) so data/processed/customer_scored.csv and
 ml/artifacts/*.csv exist.
 """
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
 
-RETAILPULSE_DIR = Path(__file__).resolve().parent.parent.parent / "sg-data-ai-demo"
+# sg-data-ai-demo is its own repo; by default it is expected to be cloned beside
+# this one. Set SG_DATA_AI_DEMO_DIR to point somewhere else.
+RETAILPULSE_DIR = Path(
+    os.environ.get("SG_DATA_AI_DEMO_DIR")
+    or Path(__file__).resolve().parent.parent.parent / "sg-data-ai-demo"
+)
 CUSTOMER_SCORED_PATH = RETAILPULSE_DIR / "data" / "processed" / "customer_scored.csv"
 FEATURE_IMPORTANCE_PATH = RETAILPULSE_DIR / "ml" / "artifacts" / "feature_importance.csv"
 MODEL_METRICS_PATH = RETAILPULSE_DIR / "ml" / "artifacts" / "model_metrics.json"

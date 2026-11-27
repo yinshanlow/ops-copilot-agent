@@ -1,8 +1,8 @@
 # Ops Copilot — Multi-Agent Orchestration over RetailPulse
 
 A third portfolio project that deliberately does **not** stand alone: it's an
-orchestrator that routes between the other two projects — [`sg-data-ai-demo`](../sg-data-ai-demo)'s
-customer analytics and [`genai-power-platform-agent`](../genai-power-platform-agent)'s
+orchestrator that routes between the other two projects — [`sg-data-ai-demo`](https://github.com/yinshanlow/sg-data-ai-demo)'s
+customer analytics and [`genai-power-platform-agent`](https://github.com/yinshanlow/genai-power-platform-agent)'s
 HR/IT policy RAG assistant — using real Claude tool-use, not a hardcoded if/else
 classifier. The point of this project is to demonstrate **integration and
 orchestration thinking**, the skill that separates a Solutions Architect trajectory
@@ -83,6 +83,16 @@ for a project this size. `get_customer_churn_risk`, `get_country_kpis`, and
 ---
 
 ## Quick start (no API key needed)
+
+Each project is its own repo. Clone them side by side so this one can find the other two:
+
+```bash
+git clone https://github.com/yinshanlow/ops-copilot-agent.git
+git clone https://github.com/yinshanlow/sg-data-ai-demo.git
+git clone https://github.com/yinshanlow/genai-power-platform-agent.git
+```
+
+If they live elsewhere, set `SG_DATA_AI_DEMO_DIR` and `GENAI_AGENT_DIR` to their paths.
 
 This runs standalone — the embedded fallback described above means you don't strictly
 need Project 2's service running. But running both is the more realistic architecture
