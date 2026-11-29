@@ -1,4 +1,4 @@
-# Ops Copilot — Multi-Agent Orchestration over RetailPulse
+# Ops Copilot: Multi-Agent Orchestration over RetailPulse
 
 ## At a glance
 
@@ -40,7 +40,7 @@ not a hardcoded if/else classifier.
 - **Project 1** ([`sg-data-ai-demo`](https://github.com/yinshanlow/sg-data-ai-demo)) proves SQL/Python/ML fundamentals.
 - **Project 2** ([`genai-power-platform-agent`](https://github.com/yinshanlow/genai-power-platform-agent)) proves GenAI + Power Platform integration.
 - **This project** joins them. Real enterprise "agentic AI" pitches in 2026 aren't about a
-  single chatbot — they're about one front door that intelligently dispatches across a
+  single chatbot; they're about one front door that intelligently dispatches across a
   company's existing systems. This is that pattern, built small enough to actually run
   and test end to end.
 
@@ -90,7 +90,7 @@ By default each sibling repo is expected next to this one. If they live elsewher
 >   HR/IT policy service from Project 2.
 >
 > The copilot doesn't know in advance which kind of question is coming. An orchestrator
-> decides, live, using Claude's tool-use API — the same mechanism a production "agentic
+> decides, live, using Claude's tool-use API, the same mechanism a production "agentic
 > AI" deployment would use.
 
 ---
@@ -210,12 +210,12 @@ don't strictly need Project 2's service running. But running both is the more re
 architecture to demo (a real HTTP call between two services, not an in-process shortcut):
 
 ```bash
-# Terminal 1 — Project 2's policy service (optional but recommended)
+# Terminal 1: Project 2's policy service (optional but recommended)
 cd genai-power-platform-agent
 source .venv/bin/activate            # see that project's README to set it up first
 uvicorn rag.api:app --port 8000
 
-# Terminal 2 — this project
+# Terminal 2: this project
 cd ops-copilot-agent
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -240,7 +240,7 @@ cp .env.example .env
 
 With a key set, the orchestrator uses real Claude tool-use to decide routing. That
 includes handling compound questions across both domains in one turn, which mock mode
-cannot do (see the [honest failure case](#honest-failure-case--what-i-caught-and-fixed-and-whats-a-real-remaining-limitation) below).
+cannot do (see the [honest failure case](#honest-failure-case-what-i-caught-and-fixed-and-whats-a-real-remaining-limitation) below).
 
 ---
 
@@ -289,7 +289,7 @@ the deliberately compound ones, discussed below, not scattered failures.
 
 ---
 
-## Honest failure case — what I caught and fixed, and what's a real remaining limitation
+## Honest failure case: what I caught and fixed, and what's a real remaining limitation
 
 ### Caught and fixed (real bugs, not intentional trade-offs)
 
@@ -378,7 +378,7 @@ See [`power_automate/README.md`](power_automate/README.md) and
 |---|---|
 | Agentic AI / multi-agent orchestration | `orchestrator/agent.py`'s live-mode tool-use loop |
 | Experience with LLM tool-use / function calling | `orchestrator/tool_schemas.py`, `orchestrator/agent.py` |
-| Ability to design system integrations across existing platforms — a Solutions Architect-level skill | The HTTP-reuse decision documented above; `tools/policy.py` |
+| Ability to design system integrations across existing platforms (a Solutions Architect-level skill) | The HTTP-reuse decision documented above; `tools/policy.py` |
 | Evaluation and testing discipline for agentic systems, not just single-turn chatbots | `eval/run_eval.py`'s routing-accuracy + compound-question breakout |
 | Can communicate trade-offs and limitations to both technical and business stakeholders | The honest failure case section above |
 
